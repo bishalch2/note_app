@@ -1,6 +1,11 @@
 import React from 'react';
+import { syncCurrentUser } from '@/lib/sync-user';
 
-export default function Home() {
+export const dynamic = 'force-dynamic';
+
+export default async function Home() {
+  await syncCurrentUser();
+
   return (
     <main style={styles.container}>
       <div style={styles.hero}>
